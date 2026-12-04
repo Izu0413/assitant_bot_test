@@ -1,0 +1,54 @@
+name: PDFDesk
+options:
+  bundleIdPrefix: com.izu0413
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+targets:
+  PDFDesk:
+    type: application
+    platform: macOS
+    sources:
+      - Sources
+    scheme:
+      testTargets:
+        - PDFDeskTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.izu0413.pdfdesk
+        PRODUCT_NAME: PDF Desk
+        PRODUCT_MODULE_NAME: PDFDesk
+        # 社内配布するときは自分の Team ID を入れて Developer ID で署名する。
+        # 空のままでも「Sign to Run Locally」で手元の Mac では動かせる
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: YES
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: PDF Desk
+        LSApplicationCategoryType: public.app-category.productivity
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: PDF
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - com.adobe.pdf
+    entitlements:
+      path: Resources/PDFDesk.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
+  PDFDeskTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+    dependencies:
+      - target: PDFDesk

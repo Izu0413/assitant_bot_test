@@ -3,23 +3,23 @@ import AppKit
 import SwiftUI
 
 enum Tokens {
-    /// 画面の色。ライト・ダークで自動的に切り替わる。
-    enum Color {
-        static let bg = SwiftUI.Color(nsColor: dynamic("bg", light: NSColor(srgbRed: 1.0000, green: 1.0000, blue: 1.0000, alpha: 1), dark: NSColor(srgbRed: 0.1176, green: 0.1176, blue: 0.1255, alpha: 1)))
-        static let surface = SwiftUI.Color(nsColor: dynamic("surface", light: NSColor(srgbRed: 0.9569, green: 0.9569, blue: 0.9647, alpha: 1), dark: NSColor(srgbRed: 0.1647, green: 0.1647, blue: 0.1765, alpha: 1)))
-        static let canvas = SwiftUI.Color(nsColor: dynamic("canvas", light: NSColor(srgbRed: 0.8902, green: 0.8902, blue: 0.9098, alpha: 1), dark: NSColor(srgbRed: 0.0706, green: 0.0706, blue: 0.0784, alpha: 1)))
-        static let border = SwiftUI.Color(nsColor: dynamic("border", light: NSColor(srgbRed: 0.8510, green: 0.8510, blue: 0.8706, alpha: 1), dark: NSColor(srgbRed: 0.2275, green: 0.2275, blue: 0.2471, alpha: 1)))
-        static let borderInput = SwiftUI.Color(nsColor: dynamic("border-input", light: NSColor(srgbRed: 0.5412, green: 0.5412, blue: 0.5765, alpha: 1), dark: NSColor(srgbRed: 0.5569, green: 0.5569, blue: 0.5882, alpha: 1)))
-        static let text = SwiftUI.Color(nsColor: dynamic("text", light: NSColor(srgbRed: 0.1137, green: 0.1137, blue: 0.1216, alpha: 1), dark: NSColor(srgbRed: 0.9490, green: 0.9490, blue: 0.9608, alpha: 1)))
-        static let textMuted = SwiftUI.Color(nsColor: dynamic("text-muted", light: NSColor(srgbRed: 0.3686, green: 0.3686, blue: 0.4000, alpha: 1), dark: NSColor(srgbRed: 0.6588, green: 0.6588, blue: 0.6902, alpha: 1)))
-        static let accent = SwiftUI.Color(nsColor: dynamic("accent", light: NSColor(srgbRed: 0.1843, green: 0.3569, blue: 0.9176, alpha: 1), dark: NSColor(srgbRed: 0.5412, green: 0.6431, blue: 1.0000, alpha: 1)))
-        static let onAccent = SwiftUI.Color(nsColor: dynamic("on-accent", light: NSColor(srgbRed: 1.0000, green: 1.0000, blue: 1.0000, alpha: 1), dark: NSColor(srgbRed: 0.0431, green: 0.0627, blue: 0.1255, alpha: 1)))
-        static let selection = SwiftUI.Color(nsColor: dynamic("selection", light: NSColor(srgbRed: 0.8392, green: 0.8902, blue: 1.0000, alpha: 1), dark: NSColor(srgbRed: 0.1725, green: 0.2275, blue: 0.4000, alpha: 1)))
-        static let danger = SwiftUI.Color(nsColor: dynamic("danger", light: NSColor(srgbRed: 0.7765, green: 0.1843, blue: 0.1843, alpha: 1), dark: NSColor(srgbRed: 1.0000, green: 0.4824, blue: 0.4824, alpha: 1)))
-        static let success = SwiftUI.Color(nsColor: dynamic("success", light: NSColor(srgbRed: 0.1216, green: 0.4784, blue: 0.3020, alpha: 1), dark: NSColor(srgbRed: 0.2980, green: 0.7647, blue: 0.5412, alpha: 1)))
-        static let warningText = SwiftUI.Color(nsColor: dynamic("warning-text", light: NSColor(srgbRed: 0.4784, green: 0.2941, blue: 0.0000, alpha: 1), dark: NSColor(srgbRed: 0.9608, green: 0.7686, blue: 0.3176, alpha: 1)))
-        static let infoBarBg = SwiftUI.Color(nsColor: dynamic("info-bar-bg", light: NSColor(srgbRed: 0.9098, green: 0.9412, blue: 0.9961, alpha: 1), dark: NSColor(srgbRed: 0.1216, green: 0.1647, blue: 0.2667, alpha: 1)))
-        static let warningBarBg = SwiftUI.Color(nsColor: dynamic("warning-bar-bg", light: NSColor(srgbRed: 1.0000, green: 0.9569, blue: 0.8196, alpha: 1), dark: NSColor(srgbRed: 0.2275, green: 0.1882, blue: 0.0627, alpha: 1)))
+    /// AppKit 用の画面の色（PDFView の背景など）。ライト・ダークで自動的に切り替わる。
+    enum AppKitColor {
+        static let bg = dynamic("bg", light: NSColor(srgbRed: 1.0000, green: 1.0000, blue: 1.0000, alpha: 1), dark: NSColor(srgbRed: 0.1176, green: 0.1176, blue: 0.1255, alpha: 1))
+        static let surface = dynamic("surface", light: NSColor(srgbRed: 0.9569, green: 0.9569, blue: 0.9647, alpha: 1), dark: NSColor(srgbRed: 0.1647, green: 0.1647, blue: 0.1765, alpha: 1))
+        static let canvas = dynamic("canvas", light: NSColor(srgbRed: 0.8902, green: 0.8902, blue: 0.9098, alpha: 1), dark: NSColor(srgbRed: 0.0706, green: 0.0706, blue: 0.0784, alpha: 1))
+        static let border = dynamic("border", light: NSColor(srgbRed: 0.8510, green: 0.8510, blue: 0.8706, alpha: 1), dark: NSColor(srgbRed: 0.2275, green: 0.2275, blue: 0.2471, alpha: 1))
+        static let borderInput = dynamic("border-input", light: NSColor(srgbRed: 0.5412, green: 0.5412, blue: 0.5765, alpha: 1), dark: NSColor(srgbRed: 0.5569, green: 0.5569, blue: 0.5882, alpha: 1))
+        static let text = dynamic("text", light: NSColor(srgbRed: 0.1137, green: 0.1137, blue: 0.1216, alpha: 1), dark: NSColor(srgbRed: 0.9490, green: 0.9490, blue: 0.9608, alpha: 1))
+        static let textMuted = dynamic("text-muted", light: NSColor(srgbRed: 0.3686, green: 0.3686, blue: 0.4000, alpha: 1), dark: NSColor(srgbRed: 0.6588, green: 0.6588, blue: 0.6902, alpha: 1))
+        static let accent = dynamic("accent", light: NSColor(srgbRed: 0.1843, green: 0.3569, blue: 0.9176, alpha: 1), dark: NSColor(srgbRed: 0.5412, green: 0.6431, blue: 1.0000, alpha: 1))
+        static let onAccent = dynamic("on-accent", light: NSColor(srgbRed: 1.0000, green: 1.0000, blue: 1.0000, alpha: 1), dark: NSColor(srgbRed: 0.0431, green: 0.0627, blue: 0.1255, alpha: 1))
+        static let selection = dynamic("selection", light: NSColor(srgbRed: 0.8392, green: 0.8902, blue: 1.0000, alpha: 1), dark: NSColor(srgbRed: 0.1725, green: 0.2275, blue: 0.4000, alpha: 1))
+        static let danger = dynamic("danger", light: NSColor(srgbRed: 0.7765, green: 0.1843, blue: 0.1843, alpha: 1), dark: NSColor(srgbRed: 1.0000, green: 0.4824, blue: 0.4824, alpha: 1))
+        static let success = dynamic("success", light: NSColor(srgbRed: 0.1216, green: 0.4784, blue: 0.3020, alpha: 1), dark: NSColor(srgbRed: 0.2980, green: 0.7647, blue: 0.5412, alpha: 1))
+        static let warningText = dynamic("warning-text", light: NSColor(srgbRed: 0.4784, green: 0.2941, blue: 0.0000, alpha: 1), dark: NSColor(srgbRed: 0.9608, green: 0.7686, blue: 0.3176, alpha: 1))
+        static let infoBarBg = dynamic("info-bar-bg", light: NSColor(srgbRed: 0.9098, green: 0.9412, blue: 0.9961, alpha: 1), dark: NSColor(srgbRed: 0.1216, green: 0.1647, blue: 0.2667, alpha: 1))
+        static let warningBarBg = dynamic("warning-bar-bg", light: NSColor(srgbRed: 1.0000, green: 0.9569, blue: 0.8196, alpha: 1), dark: NSColor(srgbRed: 0.2275, green: 0.1882, blue: 0.0627, alpha: 1))
 
         private static func dynamic(_ name: String, light: NSColor, dark: NSColor) -> NSColor {
             NSColor(name: NSColor.Name("pdfdesk." + name)) { appearance in
@@ -27,6 +27,25 @@ enum Tokens {
                 return (match == .darkAqua || match == .vibrantDark) ? dark : light
             }
         }
+    }
+
+    /// SwiftUI 用の画面の色。
+    enum Color {
+        static let bg = SwiftUI.Color(nsColor: AppKitColor.bg)
+        static let surface = SwiftUI.Color(nsColor: AppKitColor.surface)
+        static let canvas = SwiftUI.Color(nsColor: AppKitColor.canvas)
+        static let border = SwiftUI.Color(nsColor: AppKitColor.border)
+        static let borderInput = SwiftUI.Color(nsColor: AppKitColor.borderInput)
+        static let text = SwiftUI.Color(nsColor: AppKitColor.text)
+        static let textMuted = SwiftUI.Color(nsColor: AppKitColor.textMuted)
+        static let accent = SwiftUI.Color(nsColor: AppKitColor.accent)
+        static let onAccent = SwiftUI.Color(nsColor: AppKitColor.onAccent)
+        static let selection = SwiftUI.Color(nsColor: AppKitColor.selection)
+        static let danger = SwiftUI.Color(nsColor: AppKitColor.danger)
+        static let success = SwiftUI.Color(nsColor: AppKitColor.success)
+        static let warningText = SwiftUI.Color(nsColor: AppKitColor.warningText)
+        static let infoBarBg = SwiftUI.Color(nsColor: AppKitColor.infoBarBg)
+        static let warningBarBg = SwiftUI.Color(nsColor: AppKitColor.warningBarBg)
     }
 
     /// PDF に書き込む注釈の色。ページは常に白なのでテーマで変えない。
@@ -102,6 +121,7 @@ enum Tokens {
         static let homeSidebarWidth: CGFloat = 200
         static let pageGap: CGFloat = 12
         static let hitTargetMin: CGFloat = 28
+        static let signatureDefaultWidth: CGFloat = 160
     }
 }
 

@@ -44,11 +44,10 @@ def main():
     w("import SwiftUI")
     w("")
     w("enum Tokens {")
-    w("    /// 画面の色。ライト・ダークで自動的に切り替わる。")
-    w("    enum Color {")
+    w("    /// AppKit 用の画面の色（PDFView の背景など）。ライト・ダークで自動的に切り替わる。")
+    w("    enum AppKitColor {")
     for k in light:
-        w("        static let %s = SwiftUI.Color(nsColor: dynamic(\"%s\", light: %s, dark: %s))"
-          % (camel(k), k, ns(light[k]), ns(dark[k])))
+        w("        static let %s = dynamic(\"%s\", light: %s, dark: %s)" % (camel(k), k, ns(light[k]), ns(dark[k])))
     w("")
     w("        private static func dynamic(_ name: String, light: NSColor, dark: NSColor) -> NSColor {")
     w("            NSColor(name: NSColor.Name(\"pdfdesk.\" + name)) { appearance in")
@@ -56,6 +55,12 @@ def main():
     w("                return (match == .darkAqua || match == .vibrantDark) ? dark : light")
     w("            }")
     w("        }")
+    w("    }")
+    w("")
+    w("    /// SwiftUI 用の画面の色。")
+    w("    enum Color {")
+    for k in light:
+        w("        static let %s = SwiftUI.Color(nsColor: AppKitColor.%s)" % (camel(k), camel(k)))
     w("    }")
     w("")
     w("    /// PDF に書き込む注釈の色。ページは常に白なのでテーマで変えない。")

@@ -1,16 +1,16 @@
 feature,area,priority,original,clone,notes
-Open a local PDF (dialog / drag and drop / file association),viewing,must,yes,no,S01 S02
+Open a local PDF (dialog / drag and drop / file association),viewing,must,yes,partial,試作: コードのみ・未ビルド未検証; 開くパネル・Finder からの関連付けのみ; S01 S02
 Recent files list on Home,home,must,yes,no,S01
-Multiple documents in tabs,viewing,must,yes,no,S02
-Render pages with text selection and copy,viewing,must,yes,no,core quality
-Page navigation (page number / prev-next / keyboard),viewing,must,yes,no,S02
-Zoom (fit page / fit width / actual size / percent),viewing,must,yes,no,[19]
+Multiple documents in tabs,viewing,must,yes,partial,試作: コードのみ・未ビルド未検証; macOS 標準のウィンドウタブ（DocumentGroup）; S02
+Render pages with text selection and copy,viewing,must,yes,partial,試作: コードのみ・未ビルド未検証; PDFKit の標準表示; core quality
+Page navigation (page number / prev-next / keyboard),viewing,must,yes,partial,試作: コードのみ・未ビルド未検証; PageControls のみ; S02
+Zoom (fit page / fit width / actual size / percent),viewing,must,yes,partial,試作: コードのみ・未ビルド未検証; %・幅に合わせるのみ; [19]
 Page thumbnails panel,navigation,must,yes,no,S04
 Bookmarks (outline) panel,navigation,must,yes,no,S04
 Find in document (Ctrl/Cmd+F) with next/prev and hit highlight,search,must,yes,no,S09
-Open password-protected PDF (password prompt),viewing,must,yes,no,S14
-Respect permission restrictions (disable restricted tools),viewing,must,yes,no,[24]
-Highlight / underline / strikethrough on selected text,comments,must,yes,no,F03
+Open password-protected PDF (password prompt),viewing,must,yes,partial,試作: コードのみ・未ビルド未検証; 開けるが保存は未対応（暗号化を外さないよう保存を止める）; S14
+Respect permission restrictions (disable restricted tools),viewing,must,yes,partial,試作: コードのみ・未ビルド未検証; 注釈の可否だけ; [24]
+Highlight / underline / strikethrough on selected text,comments,must,yes,partial,試作: コードのみ・未ビルド未検証; ハイライトのみ; F03
 Sticky note comment,comments,must,yes,no,F03
 Text box (free text) comment,comments,must,yes,no,
 Freehand pen drawing,comments,must,yes,no,F05
@@ -19,9 +19,9 @@ Reply to a comment (thread),comments,must,yes,no,F04
 Edit / delete own annotations,comments,must,yes,no,
 Fill interactive form fields (text / checkbox / radio),fill-sign,must,yes,no,F06
 Add free text on flat forms,fill-sign,must,yes,no,F06
-Create signature by typing / drawing / image,fill-sign,must,yes,no,S08
-Save signature for reuse and place it with move/resize,fill-sign,must,yes,no,F07
-Save annotations and fills back into the PDF (standard-compliant),files,must,yes,no,interop with other viewers
+Create signature by typing / drawing / image,fill-sign,must,yes,partial,試作: コードのみ・未ビルド未検証; 手書きのみ; S08
+Save signature for reuse and place it with move/resize,fill-sign,must,yes,partial,試作: コードのみ・未ビルド未検証; 保存・配置・移動のみ（拡大縮小と削除はまだ）。保存先は PNG（キーチェーンは未）; F07
+Save annotations and fills back into the PDF (standard-compliant),files,must,yes,partial,試作: コードのみ・未ビルド未検証; ハイライトは注釈のまま、署名はページに焼き込み。Acrobat での確認はまだ; interop with other viewers
 Print with or without comments and forms,print,must,yes,no,S13
 Initials,fill-sign,should,yes,no,F07
 Checkmark / crossmark / dot / circle / line symbols,fill-sign,should,yes,no,F08
