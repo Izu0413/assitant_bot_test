@@ -1,0 +1,56 @@
+feature,area,priority,original,clone,notes
+Open a local PDF (dialog / drag and drop / file association),viewing,must,yes,no,S01 S02
+Recent files list on Home,home,must,yes,no,S01
+Multiple documents in tabs,viewing,must,yes,no,S02
+Render pages with text selection and copy,viewing,must,yes,no,core quality
+Page navigation (page number / prev-next / keyboard),viewing,must,yes,no,S02
+Zoom (fit page / fit width / actual size / percent),viewing,must,yes,no,[19]
+Page thumbnails panel,navigation,must,yes,no,S04
+Bookmarks (outline) panel,navigation,must,yes,no,S04
+Find in document (Ctrl/Cmd+F) with next/prev and hit highlight,search,must,yes,no,S09
+Open password-protected PDF (password prompt),viewing,must,yes,no,S14
+Respect permission restrictions (disable restricted tools),viewing,must,yes,no,[24]
+Highlight / underline / strikethrough on selected text,comments,must,yes,no,F03
+Sticky note comment,comments,must,yes,no,F03
+Text box (free text) comment,comments,must,yes,no,
+Freehand pen drawing,comments,must,yes,no,F05
+Comments pane listing all annotations; click to jump,comments,must,yes,no,S05
+Reply to a comment (thread),comments,must,yes,no,F04
+Edit / delete own annotations,comments,must,yes,no,
+Fill interactive form fields (text / checkbox / radio),fill-sign,must,yes,no,F06
+Add free text on flat forms,fill-sign,must,yes,no,F06
+Create signature by typing / drawing / image,fill-sign,must,yes,no,S08
+Save signature for reuse and place it with move/resize,fill-sign,must,yes,no,F07
+Save annotations and fills back into the PDF (standard-compliant),files,must,yes,no,interop with other viewers
+Print with or without comments and forms,print,must,yes,no,S13
+Initials,fill-sign,should,yes,no,F07
+Checkmark / crossmark / dot / circle / line symbols,fill-sign,should,yes,no,F08
+Date placement,fill-sign,should,unknown,no,dedicated tool not confirmed; add as text helper
+Shapes: rectangle / oval / line / arrow,comments,should,yes,no,F05
+Annotation properties: color / opacity / line width; make default,comments,should,yes,no,S06 Ctrl+E
+Resolve comment (tick) and read/unread,comments,should,yes,no,F04
+Filter comments by type / author / color / status / date with count,comments,should,yes,no,improve: status filter is flaky in original [32]
+Sort comments by page / author / date / type,comments,should,yes,no,
+@mentions in replies,comments,should,yes,no,needs user directory (company SSO)
+Comment author name defaults to login name; editable,comments,should,yes,no,[7]
+Page layouts: single / continuous / two-page,viewing,should,yes,no,[19]
+Dark theme (follow system),viewing,should,yes,no,[21]
+Read mode / full screen,viewing,should,yes,no,S16
+Undo / redo for annotations and fills,comments,should,yes,no,(inferred)
+Keyboard shortcuts incl. optional single-key tools,viewing,should,yes,no,[20]
+Review status per reviewer (accepted / rejected / completed),comments,could,yes,no,
+Polygon / polyline / cloud / callout markup,comments,could,yes,no,
+Stamps (approved / draft / dynamic date),comments,could,yes,no,make own stamp designs; do not reuse Adobe's
+Advanced search across a folder,search,could,yes,no,S10
+Attachments and layers panels,navigation,could,yes,no,S04
+Signature status bar for digitally signed PDFs (read-only display),viewing,could,yes,no,S15 display validity only
+Share for review by link with invite / deadline / comment toggle,sharing,could,yes,no,internal storage instead of Adobe cloud
+Summarize comments for printing / export comment list,print,could,yes,no,[27]
+Starred files,home,could,yes,no,local or internal storage instead of cloud
+Cloud sync of files and signatures via Adobe account,platform,could,yes,skip,Adobe Document Cloud is Adobe's service; use company storage if needed
+Request e-signatures from others (Acrobat Sign),fill-sign,could,yes,skip,separate product; legal e-signature needs certificates and compliance
+AI Assistant / generative summary,ai,could,yes,skip,Adobe's service; out of scope
+PDF editing / conversion / OCR,editing,could,yes,skip,out of the chosen slice
+Upsell markers for paid tools,platform,could,yes,skip,not needed for an internal tool
+Adobe stamps / icons / branding / help text,assets,could,yes,skip,Adobe's assets; create original ones
+Protected View sandbox (Adobe implementation),security,could,yes,skip,use a safe renderer config (no PDF JavaScript) instead
